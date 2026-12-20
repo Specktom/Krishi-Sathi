@@ -73,6 +73,24 @@ No installation needed. An internet connection is required to load the forecast.
 - **Town coordinates:** 14 built-in towns (Kathmandu, Pokhara, Biratnagar, Birgunj, Bharatpur, Butwal, Nepalgunj, Dhangadhi, Janakpur, Hetauda, Surkhet, Jumla, Dhankuta, Ilam).
 - **Crop water needs, disease temperature ranges and heat limits:** rough assumptions written by the team into the code, not official agriculture data.
 
+## 🔌 APIs used
+
+**External services (free, no API key)**
+- **[Open-Meteo Forecast API](https://open-meteo.com/):** 7-day forecast for the town or GPS position. Daily values: rain total, maximum and minimum temperature, and evaporation (FAO ET₀). Hourly values: relative humidity and soil moisture (3–9 cm), averaged per day.
+- **[Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api):** Turns a typed or spoken town name (limited to Nepal) into coordinates.
+- **[Google Fonts](https://fonts.google.com/):** Mukta and Yatra One fonts.
+
+**Browser APIs (built into the browser, nothing to install)**
+- **Fetch API:** Calls Open-Meteo.
+- **Geolocation API:** The "Use my location" button, matched to the nearest listed town.
+- **Web Speech API:** Speech recognition to say a town name, and speech synthesis to read the plan aloud in English or Nepali. This depends on the browser and the voices installed on the device.
+- **Canvas API:** Reads the pixels of the leaf photo for the demo color check.
+- **File and Drag-and-Drop APIs:** Choose or drop a leaf photo. The photo stays in the browser and is never uploaded.
+- **Clipboard API:** The "Copy plan" button.
+- **IntersectionObserver and matchMedia:** Fade-in on scroll, plus automatic dark mode and reduced-motion support.
+
+
+
 ## 🛠️ Tools used
 
 - HTML, CSS and JavaScript only. No frameworks or backend.
