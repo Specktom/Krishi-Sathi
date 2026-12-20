@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KrishiSathi – Farm advice from the weather forecast</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap">
+<style>
+:root{--bg:#eef2ea;--card:#fbfcf9;--ink:#14231a;--mute:#56665a;--line:#cdd8c8;--green:#1f4d2b;--gold:#e8a317;--rain:#2c6e9b;--bad:#a63d2a;--ong:#f3f7ee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a13;--card:#16251b;--ink:#e6efe2;--mute:#9db0a0;--line:#2b4031;--green:#7fc48a;--gold:#f0b73a;--rain:#6fb4e0;--bad:#e8806c;--ong:#0f1a13}}
+:root[data-theme="dark"]{--bg:#0f1a13;--card:#16251b;--ink:#e6efe2;--mute:#9db0a0;--line:#2b4031;--green:#7fc48a;--gold:#f0b73a;--rain:#6fb4e0;--bad:#e8806c;--ong:#0f1a13}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Mukta,system-ui,sans-serif}
+h1,h2,h3{font-family:"Yatra One",Mukta,serif;font-weight:400;line-height:1.25;margin:0 0 .4em}
+h1{font-size:clamp(2rem,6vw,3.4rem)}h2{font-size:1.5rem}h3{font-size:1.2rem}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+header,main,footer{position:relative;z-index:1}
+header{border-bottom:2px solid var(--green);padding:14px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:"Yatra One",serif;font-size:1.5rem;color:var(--green)}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{color:var(--ink);margin-left:16px;text-decoration:none;font-weight:600;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--gold);outline:none}
+#lang{margin:0 0 0 16px;padding:5px 12px;background:transparent;color:var(--ink);border:1px solid var(--green)}
+.hero{padding:34px 0 20px}
+.hero p.lead{max-width:62ch;color:var(--mute);font-size:1.1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+@media(max-width:820px){.grid,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;border-top:5px solid var(--green)}
+.card.leaf{border-top-color:var(--gold)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+select,#other{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+#other{margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--rain)}
+button{font:inherit;font-weight:700;padding:11px 18px;border:0;border-radius:4px;background:var(--green);color:var(--ong);cursor:pointer;margin-top:14px}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--green);margin-top:8px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.days{display:flex;gap:4px;align-items:flex-end;height:90px;margin-top:8px}
+.days div{flex:1;background:var(--rain);min-height:3px;border-radius:2px 2px 0 0;position:relative}
+.days span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:.7rem;color:var(--mute)}
+.result{margin-top:14px;padding:14px;border-radius:4px;border-left:6px solid var(--green);background:var(--bg)}
+.result.wait{border-left-color:var(--rain)}.result.warn{border-left-color:var(--bad)}.result.mid{border-left-color:var(--gold)}
+.big{font-family:"Yatra One",serif;font-size:1.3rem}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--gold)}
+.rk{display:flex;gap:3px;margin:8px 0}
+.rk div{flex:1;text-align:center;padding:5px 1px;border-radius:4px;font-size:.72rem;line-height:1.3;color:#14231a}
+.r0{background:#b9dcb4}.r1{background:#f2cf74}.r2{background:#e79a8a}
+.drop{border:2px dashed var(--line);padding:22px;text-align:center;border-radius:6px;cursor:pointer;color:var(--mute)}
+.drop:hover,.drop:focus-within{border-color:var(--gold)}
+canvas{max-width:100%;border-radius:4px;margin-top:10px}
+.plan{margin-top:18px;padding:20px;border:2px solid var(--green);border-radius:6px;background:var(--card)}
+.small{font-size:.88rem;color:var(--mute)}
+section{padding:34px 0}
+ol.steps{padding-left:1.2em}ol.steps li{margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--mute);font-size:.9rem}
+.tag{display:inline-block;background:var(--gold);color:#14231a;padding:1px 8px;border-radius:3px;font-size:.8rem;font-weight:700}
+#leaves{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.fall{position:absolute;top:-12vh;left:var(--x);width:var(--size);height:var(--size);opacity:var(--o);animation:fall var(--dur) linear var(--delay) infinite;will-change:transform}
+.fall svg{display:block;width:100%;height:100%;fill:var(--c);animation:sway var(--sway) ease-in-out var(--delay) infinite alternate;will-change:transform}
+@keyframes fall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--drift),125vh,0)}}
+@keyframes sway{from{transform:translateX(-1.6rem) rotate(calc(var(--spin) * -1))}to{transform:translateX(1.6rem) rotate(var(--spin))}}
+@media(prefers-reduced-motion:reduce){#leaves{display:none}}
+</style>
+</head>
+<body>
+<div id="leaves" aria-hidden="true"></div>
+<header><div class="wrap"><span class="logo">KrishiSathi</span>
+<nav><a href="#demo" data-t="nav1"></a><a href="#how" data-t="nav2"></a><a href="#tech" data-t="nav3"></a><button id="lang" type="button" aria-label="Language"></button></nav></div></header>
+
+<main class="wrap">
+<div class="hero">
+<h1 data-t="h1"></h1>
+<p class="lead" data-t="lead"></p>
+<p class="small"><span class="tag" data-t="demo"></span></p>
+</div>
+
+<section id="demo" style="padding-top:10px">
+<div class="grid">
+<div class="card">
+<h2 data-t="c1"></h2>
+<button id="geo" type="button" style="margin-top:4px" data-t="geo"></button>
+<div id="geoMsg" class="small" aria-live="polite" data-t="geo0"></div>
+<label for="place" data-t="place"></label>
+<select id="place"></select>
+<input id="other" type="text" hidden data-ph="otherPh">
+<button id="mic" type="button" class="alt" data-t="mic"></button>
+<label for="crop" data-t="crop"></label>
+<select id="crop"></select>
+<label for="soil" data-t="soil"></label>
+<select id="soil"></select>
+<button id="go1" type="button" data-t="go1"></button>
+<div id="out1" class="result" aria-live="polite"></div>
+<div id="fc" hidden>
+<div class="days" id="days" aria-hidden="true"></div><div style="height:22px"></div>
+<div class="small" id="fcNote"></div><div class="small" id="fcSrc"></div></div>
+<details id="manual" hidden><summary class="small" data-t="man"></summary>
+<label for="rain"><span data-t="rainLbl"></span> <b id="rv">20</b> mm</label>
+<input type="range" id="rain" min="0" max="150" value="20"><button id="go2" type="button" data-t="go2"></button></details>
+</div>
+
+<div class="card leaf">
+<h2 data-t="c2"></h2>
+<label class="drop" for="file" style="display:block;font-weight:400"><span data-t="drop"></span>
+<input type="file" id="file" accept="image/*" style="display:block;margin:8px auto 0"></label>
+<canvas id="cv" width="320" height="220" hidden></canvas>
+<div id="out2" class="result" aria-live="polite"></div>
+<p class="small" data-t="demoNote"></p>
+</div>
+</div>
+
+<div class="grid3">
+<div class="card"><h2 data-t="c3"></h2><div id="out3" class="result" aria-live="polite"></div></div>
+<div class="card"><h2 data-t="c4"></h2><div id="out4" class="result" aria-live="polite"></div></div>
+<div class="card"><h2 data-t="c5"></h2><div id="out5" class="result" aria-live="polite"></div></div>
+</div>
+
+<div class="plan" id="plan" aria-live="polite"><h3 data-t="plan"></h3><div id="planTxt" class="small"></div>
+<button id="say" type="button" class="alt" data-t="listen"></button> <span id="voiceMsg" class="small"></span></div>
+</section>
+
+<section id="how">
+<h2>How it works</h2>
+<ol class="steps">
+<li><b>Locate:</b> the browser gives coordinates, or you pick or speak a town.</li>
+<li><b>Forecast:</b> the free Open-Meteo API returns 7 days of rain, temperature, evaporation, humidity and soil moisture.</li>
+<li><b>Rules:</b> simple, explainable rules turn the forecast into irrigation, disease risk, heat and drought alerts and planting advice.</li>
+<li><b>Leaf photo:</b> a demo color check gives a disease guess and a confidence score.</li>
+<li><b>Voice and language:</b> the page works in English and Nepali, listens for a town name and reads the plan aloud.</li>
+</ol>
+</section>
+
+<section id="tech">
+<h2>Technology</h2>
+<div class="scroll"><table>
+<tr><th>Part</th><th>In the prototype</th><th>In the full version</th></tr>
+<tr><td>Weather</td><td>Open-Meteo forecast for your coordinates</td><td>Same API plus local station data and SMS alerts</td></tr>
+<tr><td>Risk and alerts</td><td>Hand-written rules with assumed thresholds</td><td>Thresholds checked with agriculture experts, or a model trained on local disease records</td></tr>
+<tr><td>Disease detection</td><td>Color-based demo guess</td><td>MobileNetV2 on PlantVillage, exported to TensorFlow Lite</td></tr>
+<tr><td>Voice</td><td>Browser speech recognition and speech synthesis</td><td>A dedicated Nepali speech service for phones without a Nepali voice</td></tr>
+</table></div>
+<p class="small">Caution: Open-Meteo gives model forecasts, which can be off in mountain areas. All thresholds here are rough assumptions. Confirm results with an agriculture technician.</p>
+</section>
+</main>
+<footer><div class="wrap" data-t="foot"></div></footer>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var lang=(navigator.language||"").slice(0,2)==="ne"?"ne":"en";
+var I={
+en:{nav1:"Prototype",nav2:"How it works",nav3:"Technology",
+h1:"Water or wait?<br>Your location and plant decide.",
+lead:"Share your location and pick your plant. The app checks the forecast for your area and tells you whether to irrigate, how likely disease is, whether heat or drought is coming, and when to sow. Add a leaf photo to check for disease now.",
+demo:"Demo for the app",c1:"1. Location and plant",geo:"Use my location",geo0:"Your position is only sent to Open-Meteo to look up the forecast.",
+place:"Nearest town",otherOpt:"Other (type below)",otherPh:"Type your town or district",mic:"🎤 Speak town",crop:"Plant",soil:"Soil type",go1:"Check forecast and advise",
+pick:"Pick a town and plant, then press the button.",man:"Forecast unavailable? Enter rain yourself",rainLbl:"Total rain this week:",go2:"Use this rain",
+c2:"2. Leaf disease check",drop:"Drop a leaf photo here or choose one",up:"Upload a photo to start.",demoNote:"Demo mode: this result is a guess from the leaf’s colors, not a trained model.",
+c3:"3. Disease risk forecast",c4:"4. Heat and drought alerts",c5:"5. Planting date advice",first:"Get the forecast first.",nowx:"This needs forecast data, which manual rain entry does not give.",
+plan:"6. Combined action plan",listen:"🔊 Listen",planInit:"Get the forecast and one plan appears here.",
+foot:"KrishiSathi, a hackathon prototype. Advice is guidance only; check with a local agriculture technician before big decisions.",
+crops:{rice:"Rice",maize:"Maize",wheat:"Wheat",tomato:"Tomato",potato:"Potato"},soils:{sand:"Sandy",loam:"Loam",clay:"Clay"},
+dis:{blast:"rice blast",gls:"gray leaf spot",rust:"wheat rust",lb:"late blight"},
+lv:["Low","Moderate","High"],
+w_heavy_h:"Wait: heavy rain is coming",w_heavy_w:function(p){return"About "+p+" mm is expected in a single day. Watering now would be wasted and could leave water standing in the field."},
+w_skip_h:"Skip irrigation and wait",w_skip_w:function(e){return"The coming rain (about "+e+" mm effective) covers this week’s need."},
+w_irr_h:"Irrigate this week",w_irr_w:function(c,n,e,d,s){return c+" needs about "+n+" mm a week in this soil. Rain supplies only about "+e+" mm, so add roughly "+d+" mm."+(s?" Sandy soil loses water quickly, so split it into 2–3 rounds.":"")},
+w_stats:function(r,n,e,f){return"Forecast total "+r+" mm. Water need ≈ "+n+" mm, effective rain ≈ "+e+" mm"+(f!==1?". Evaporation factor ×"+f:"")},
+d_healthy:"Healthy leaf",d_early:"Early blight",d_late:"Late blight",
+t_healthy:"No disease spotted. Keep checking regularly.",t_early:"Remove affected leaves. Avoid overhead watering, and use a fungicide recommended by an agriculture technician.",t_late:"Remove affected plants right away, since it spreads fast in cool, damp weather. Tell your nearest agriculture office.",
+conf:"Confidence",photoErr:"Could not open that photo. Try a JPG or PNG image.",
+rk_h:function(l){return"Disease risk: "+l},
+rk_adv:function(v,n){return v==0?"Risk of "+n+" is low for now. Keep checking leaves regularly.":v==1?"Risk of "+n+" is moderate. Check the underside of leaves every 2 days.":"Risk of "+n+" is high, before any symptoms show. Check the crop daily, avoid overhead watering and ask an agriculture technician about prevention."},
+rk_note:"Estimated from temperature, humidity and rain. A rough rule, not a trained model.",
+hd_none:"No heat or drought alert this week.",
+hd_heat:function(n,tx,th){return"Heat stress: "+n+" day(s) at or above "+th+"°C (peak "+tx+"°C). Water early in the morning or in the evening and consider mulch or shade."},
+hd_dry:function(n,r,e){return"Dry spell: "+n+" days in a row with almost no rain. Rain this week is about "+r+" mm against evaporation demand of about "+e+" mm. Mulch and irrigate early."},
+hd_soil:function(x){return"Forecast soil moisture: "+x+" m³/m³"},
+hd_note:"Simple rules using the evaporation forecast. This also adjusts the irrigation advice above.",
+pl_now:"Good time to sow",pl_win:function(d){return"Best sowing window starts "+d},pl_wait:"Wait before sowing",
+pl_heavy:function(p){return"Heavy rain ("+p+" mm in a day) could wash away seed."},
+pl_cold:function(t,lo,hi,c){return"Average temperature is about "+t+"°C. "+c+" needs "+lo+"–"+hi+"°C for sowing."},
+pl_ok:function(n){return n+" of the next 7 days have suitable temperature and no heavy rain."},
+pl_dry:"Rain is low, so plan to irrigate after sowing.",
+pl_note:"Based on a 7-day forecast only. Monsoon timing can shift from year to year, so follow the forecast, not just the calendar.",
+p_wait:"Irrigation: wait this week.",p_irr:function(d){return"Irrigation: apply about "+d+" mm."},
+p_leaf:function(n,c,t){return"Leaf check: likely "+n+" ("+c+"% confidence). "+t},p_ok:"The leaf looks healthy.",
+p_risk:function(l,n){return"Forecast disease risk is "+l.toLowerCase()+" for "+n+"."},
+p_spray:"Rain and disease together: damp weather helps fungus spread. Wait for a dry window before spraying, because rain washes the spray off.",
+p_roots:"Water early in the morning, at the roots only, and keep the leaves dry.",
+p_hd:"Heat or drought alert: see the alerts card.",p_plant:function(h){return"Sowing: "+h},p_noleaf:"Upload a leaf photo to add a disease check.",
+g_nogeo:"This browser can’t share location. Pick your town from the list.",g_ask:"Asking for your location…",g_blocked:"Location is blocked or unavailable here. Pick your town from the list.",
+g_far:"You seem far from the listed towns. Type your town below.",g_near:function(t,k){return"Nearest town: "+t+" (about "+k+" km away). Change it if that’s wrong."},
+looking:function(p){return"Looking up the forecast for "+p+"…"},typefirst:"Type your town first.",
+err_nf:"Couldn’t find that town. Check the spelling, pick one from the list, or enter rain yourself below.",err_net:"Couldn’t get a forecast just now (check your internet). Enter this week’s rain yourself below.",
+fcnote:function(p){return"7-day forecast for "+p+" from Open-Meteo."},manual:"Manual rain entry.",
+listening:"Listening…",micerr:"Could not hear a town name. Type it instead.",novoice:"No voice for this language is installed on this device, so you may hear nothing.",hivoice:"No Nepali voice found, so a Hindi voice is used."},
+
+ne:{nav1:"प्रोटोटाइप",nav2:"कसरी काम गर्छ",nav3:"प्रविधि",
+h1:"पानी हाल्ने कि पर्खने?<br>तपाईंको स्थान र बालीले निर्णय गर्छ।",
+lead:"आफ्नो स्थान दिनुहोस् र बाली छान्नुहोस्। एपले तपाईंको क्षेत्रको पूर्वानुमान हेरेर सिँचाइ गर्ने कि नगर्ने, रोगको जोखिम कति छ, गर्मी वा खडेरी आउँदैछ कि छैन, र कहिले रोप्ने भन्छ। अहिलेको रोग हेर्न पातको फोटो पनि राख्न सकिन्छ।",
+demo:"एपको डेमो",c1:"१. स्थान र बाली",geo:"मेरो स्थान प्रयोग गर्नुहोस्",geo0:"तपाईंको स्थान पूर्वानुमान हेर्न मात्र Open-Meteo लाई पठाइन्छ।",
+place:"नजिकको सहर",otherOpt:"अन्य (तल लेख्नुहोस्)",otherPh:"आफ्नो सहर वा जिल्ला लेख्नुहोस्",mic:"🎤 बोलेर सहर भन्नुहोस्",crop:"बाली",soil:"माटोको प्रकार",go1:"पूर्वानुमान हेरी सल्लाह लिनुहोस्",
+pick:"सहर र बाली छानेर बटन थिच्नुहोस्।",man:"पूर्वानुमान आएन? वर्षा आफैं हाल्नुहोस्",rainLbl:"यो हप्ताको कुल वर्षा:",go2:"यो वर्षा प्रयोग गर्नुहोस्",
+c2:"२. पातको रोग जाँच",drop:"पातको फोटो यहाँ राख्नुहोस् वा छान्नुहोस्",up:"सुरु गर्न फोटो राख्नुहोस्।",demoNote:"डेमो मोड: यो नतिजा पातको रङबाट गरिएको अनुमान हो, तालिम गरिएको मोडेल होइन।",
+c3:"३. रोगको जोखिम पूर्वानुमान",c4:"४. गर्मी र खडेरी चेतावनी",c5:"५. रोप्ने समयको सल्लाह",first:"पहिले पूर्वानुमान हेर्नुहोस्।",nowx:"यसका लागि मौसम पूर्वानुमान चाहिन्छ, हातले हालेको वर्षाले पुग्दैन।",
+plan:"६. एकीकृत कार्य योजना",listen:"🔊 सुन्नुहोस्",planInit:"पूर्वानुमान हेर्नुहोस्, यहाँ एउटा योजना देखिन्छ।",
+foot:"KrishiSathi, ह्याकाथनको प्रोटोटाइप। सल्लाह मार्गदर्शन मात्र हो; ठूला निर्णयअघि स्थानीय कृषि प्राविधिकसँग सोध्नुहोस्।",
+crops:{rice:"धान",maize:"मकै",wheat:"गहुँ",tomato:"गोलभेडा",potato:"आलु"},soils:{sand:"बलौटे",loam:"दोमट",clay:"चिम्यौटे"},
+dis:{blast:"धानको ब्लास्ट रोग",gls:"पातको खैरो थोप्ले रोग",rust:"गहुँको गेरु रोग",lb:"पछौटे डढुवा"},
+lv:["कम","मध्यम","उच्च"],
+w_heavy_h:"पर्खनुहोस्: भारी वर्षा आउँदैछ",w_heavy_w:function(p){return"एक दिनमै करिब "+p+" मि.मि. वर्षा हुने अनुमान छ। अहिले पानी हाल्दा खेर जान्छ र खेतमा पानी जम्न सक्छ।"},
+w_skip_h:"सिँचाइ नगरी पर्खनुहोस्",w_skip_w:function(e){return"आउने वर्षा (प्रभावकारी करिब "+e+" मि.मि.) ले यो हप्ताको आवश्यकता पूरा गर्छ।"},
+w_irr_h:"यो हप्ता सिँचाइ गर्नुहोस्",w_irr_w:function(c,n,e,d,s){return c+"लाई यो माटोमा हप्ताको करिब "+n+" मि.मि. पानी चाहिन्छ। वर्षाले करिब "+e+" मि.मि. मात्र दिन्छ, त्यसैले करिब "+d+" मि.मि. थप्नुहोस्।"+(s?" बलौटे माटोमा पानी छिटो बग्छ, त्यसैले २–३ पटकमा बाँडेर हाल्नुहोस्।":"")},
+w_stats:function(r,n,e,f){return"पूर्वानुमानको कुल वर्षा "+r+" मि.मि.। पानीको आवश्यकता ≈ "+n+" मि.मि., प्रभावकारी वर्षा ≈ "+e+" मि.मि."+(f!==1?" वाष्पीकरण गुणक ×"+f:"")},
+d_healthy:"स्वस्थ पात",d_early:"अगौटे डढुवा",d_late:"पछौटे डढुवा",
+t_healthy:"रोग देखिएन। नियमित जाँच गरिरहनुहोस्।",t_early:"प्रभावित पातहरू हटाउनुहोस्। माथिबाट पानी नछर्कनुहोस्, र कृषि प्राविधिकले सिफारिस गरेको ढुसीनाशक प्रयोग गर्नुहोस्।",t_late:"प्रभावित बिरुवा तुरुन्तै हटाउनुहोस्, किनकि चिसो र ओसिलो मौसममा यो छिटो फैलिन्छ। नजिकको कृषि कार्यालयमा खबर गर्नुहोस्।",
+conf:"भरोसा स्तर",photoErr:"त्यो फोटो खुल्न सकेन। JPG वा PNG प्रयोग गर्नुहोस्।",
+rk_h:function(l){return"रोगको जोखिम: "+l},
+rk_adv:function(v,n){return v==0?n+"को जोखिम अहिले कम छ। नियमित पात हेरिरहनुहोस्।":v==1?n+"को जोखिम मध्यम छ। हरेक २ दिनमा पातको तल्लो भाग जाँच गर्नुहोस्।":n+"को जोखिम उच्च छ, लक्षण देखिनुअघि नै। हरेक दिन बाली हेर्नुहोस्, माथिबाट पानी नछर्कनुहोस्, र रोकथामबारे कृषि प्राविधिकसँग सोध्नुहोस्।"},
+rk_note:"तापक्रम, आर्द्रता र वर्षाबाट गरिएको अनुमान। यो साधारण नियम हो, तालिम गरिएको मोडेल होइन।",
+hd_none:"यो हप्ता गर्मी वा खडेरीको चेतावनी छैन।",
+hd_heat:function(n,tx,th){return"गर्मीको तनाव: "+n+" दिन तापक्रम "+th+"°से. वा बढी हुने (अधिकतम "+tx+"°से.)। बिहान सबेरै वा साँझ पानी हाल्नुहोस् र मल्चिङ वा छायाँ गर्न विचार गर्नुहोस्।"},
+hd_dry:function(n,r,e){return"सुख्खा समय: "+n+" दिन लगातार लगभग वर्षा छैन। यो हप्ता वर्षा करिब "+r+" मि.मि. छ भने वाष्पीकरणको माग करिब "+e+" मि.मि.। मल्चिङ गर्नुहोस् र बिहानै सिँचाइ गर्नुहोस्।"},
+hd_soil:function(x){return"अनुमानित माटोको चिस्यान: "+x+" m³/m³"},
+hd_note:"यी साधारण नियम हुन् र वाष्पीकरणको पूर्वानुमान प्रयोग गर्छन्। यसले माथिको सिँचाइ सल्लाहमा पनि असर गर्छ।",
+pl_now:"रोप्नको लागि राम्रो समय",pl_win:function(d){return d+" देखि रोप्ने उत्तम समय सुरु हुन्छ"},pl_wait:"रोप्न केही पर्खनुहोस्",
+pl_heavy:function(p){return"एक दिनमा "+p+" मि.मि. भारी वर्षाले बीउ बगाउन सक्छ।"},
+pl_cold:function(t,lo,hi,c){return"औसत तापक्रम करिब "+t+"°से. छ। "+c+"लाई रोप्न "+lo+"–"+hi+"°से. चाहिन्छ।"},
+pl_ok:function(n){return"आगामी ७ दिनमध्ये "+n+" दिन तापक्रम उपयुक्त र भारी वर्षा छैन।"},
+pl_dry:"वर्षा थोरै छ, रोपेपछि सिँचाइको योजना बनाउनुहोस्।",
+pl_note:"७ दिनको पूर्वानुमानमा मात्र आधारित। मनसुनको समय वर्षैपिच्छे फरक पर्न सक्छ, त्यसैले क्यालेन्डरभन्दा पूर्वानुमान हेर्नुहोस्।",
+p_wait:"सिँचाइ: यो हप्ता पर्खनुहोस्।",p_irr:function(d){return"सिँचाइ: करिब "+d+" मि.मि. हाल्नुहोस्।"},
+p_leaf:function(n,c,t){return"पात जाँच: सम्भवतः "+n+" ("+c+"% भरोसा)। "+t},p_ok:"पात स्वस्थ देखिन्छ।",
+p_risk:function(l,n){return n+"को पूर्वानुमानित जोखिम "+l+" छ।"},
+p_spray:"रोग र वर्षा सँगै: ओसिलो मौसमले ढुसी फैलाउँछ। छर्नुअघि सुख्खा समय पर्खनुहोस्, किनकि वर्षाले औषधि बगाउँछ।",
+p_roots:"बिहान सबेरै, जरामा मात्र पानी हाल्नुहोस् र पातहरू सुख्खा राख्नुहोस्।",
+p_hd:"गर्मी वा खडेरीको चेतावनी छ: चेतावनीको कार्ड हेर्नुहोस्।",p_plant:function(h){return"रोप्ने: "+h},p_noleaf:"रोग जाँचका लागि पातको फोटो थप्नुहोस्।",
+g_nogeo:"यो ब्राउजरले स्थान दिन सक्दैन। सूचीबाट सहर छान्नुहोस्।",g_ask:"तपाईंको स्थान सोधिँदैछ…",g_blocked:"स्थान अवरुद्ध वा उपलब्ध छैन। सूचीबाट सहर छान्नुहोस्।",
+g_far:"तपाईं सूचीका सहरहरूबाट टाढा हुनुहुन्छ जस्तो छ। तल सहर लेख्नुहोस्।",g_near:function(t,k){return"नजिकको सहर: "+t+" (करिब "+k+" कि.मि. टाढा)। गलत भए बदल्नुहोस्।"},
+looking:function(p){return p+" को पूर्वानुमान खोज्दै…"},typefirst:"पहिले सहरको नाम लेख्नुहोस्।",
+err_nf:"त्यो सहर भेटिएन। हिज्जे जाँच गर्नुहोस्, सूचीबाट छान्नुहोस्, वा तल वर्षा आफैं हाल्नुहोस्।",err_net:"अहिले पूर्वानुमान आएन (इन्टरनेट जाँच गर्नुहोस्)। तल यो हप्ताको वर्षा आफैं हाल्नुहोस्।",
+fcnote:function(p){return p+" को ७ दिनको पूर्वानुमान Open-Meteo बाट।"},manual:"हातले हालेको वर्षा।",
+listening:"सुन्दैछ…",micerr:"सहरको नाम सुन्न सकिएन। लेखेर राख्नुहोस्।",novoice:"यो उपकरणमा यो भाषाको आवाज छैन, त्यसैले आवाज नआउन सक्छ।",hivoice:"नेपाली आवाज भेटिएन, त्यसैले हिन्दी आवाज प्रयोग गरिँदैछ।"}
+};
+function T(k){var s=I[lang][k];if(s===undefined)s=I.en[k];if(typeof s==="function")return s.apply(null,[].slice.call(arguments,1));return s}
+
+var CROPS={rice:{need:50,heat:35,tr:[20,28],sow:[20,35],dis:"blast"},maize:{need:30,heat:35,tr:[22,30],sow:[15,32],dis:"gls"},wheat:{need:25,heat:30,tr:[15,22],sow:[10,25],dis:"rust"},tomato:{need:35,heat:32,tr:[12,24],sow:[18,30],dis:"lb"},potato:{need:28,heat:29,tr:[10,22],sow:[10,22],dis:"lb"}};
+var SOIL={sand:1.2,loam:1,clay:.85};
+var TOWNS=[["Kathmandu","काठमाडौं",27.70,85.32],["Pokhara","पोखरा",28.21,83.99],["Biratnagar","विराटनगर",26.45,87.28],["Birgunj","वीरगञ्ज",27.01,84.88],["Bharatpur","भरतपुर",27.68,84.43],["Butwal","बुटवल",27.70,83.45],["Nepalgunj","नेपालगञ्ज",28.05,81.62],["Dhangadhi","धनगढी",28.69,80.60],["Janakpur","जनकपुर",26.73,85.93],["Hetauda","हेटौंडा",27.43,85.03],["Surkhet","सुर्खेत",28.60,81.63],["Jumla","जुम्ला",29.27,82.18],["Dhankuta","धनकुटा",26.98,87.34],["Ilam","इलाम",26.91,87.93]];
+var state={wx:null,soilM:null,place:"",manual:false,disease:null,coords:null};
+var sel=$("place"),cropSel=$("crop"),soilSel=$("soil");
+function tn(i){return TOWNS[i][lang==="ne"?1:0]}
+function fillSelects(){
+var pv=sel.value||"0",cv=cropSel.value||"tomato",sv=soilSel.value||"loam";
+sel.textContent="";TOWNS.forEach(function(t,i){var o=document.createElement("option");o.value=i;o.textContent=tn(i);sel.appendChild(o)});
+var oo=document.createElement("option");oo.value="other";oo.textContent=T("otherOpt");sel.appendChild(oo);sel.value=pv;
+cropSel.textContent="";Object.keys(CROPS).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=T("crops")[k];cropSel.appendChild(o)});cropSel.value=cv;
+soilSel.textContent="";["sand","loam","clay"].forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=T("soils")[k];soilSel.appendChild(o)});soilSel.value=sv}
+function setStatic(){
+document.documentElement.lang=lang==="ne"?"ne":"en";
+document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=T(e.getAttribute("data-t"))});
+document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=T(e.getAttribute("data-ph"))});
+$("lang").textContent=lang==="ne"?"English":"नेपाली";fillSelects()}
+function dayName(iso){return new Date(iso+"T12:00:00").toLocaleDateString(lang==="ne"?"ne-NP":"en",{weekday:"short"})}
+function sum(a,f){return a.reduce(function(s,x){return s+(+f(x)||0)},0)}
+function km(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))}
+
+sel.addEventListener("change",function(){state.coords=null;$("other").hidden=sel.value!=="other"});
+$("lang").addEventListener("click",function(){lang=lang==="ne"?"en":"ne";setStatic();$("voiceMsg").textContent="";renderLeaf();renderAll()});
+$("geo").addEventListener("click",function(){
+var m=$("geoMsg");if(!navigator.geolocation){m.textContent=T("g_nogeo");return}
+m.textContent=T("g_ask");
+navigator.geolocation.getCurrentPosition(function(p){var best=0,bd=1e9;
+TOWNS.forEach(function(t,i){var d=km(p.coords.latitude,p.coords.longitude,t[2],t[3]);if(d<bd){bd=d;best=i}});
+state.coords=[p.coords.latitude,p.coords.longitude];
+if(bd>150){sel.value="other";$("other").hidden=false;m.textContent=T("g_far")}
+else{sel.value=best;$("other").hidden=true;m.textContent=T("g_near",tn(best),Math.round(bd))}},
+function(){m.textContent=T("g_blocked")},{timeout:10000});
+});
+
+/* Voice: speak a town name, and read the plan aloud */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$("mic").hidden=true;
+else $("mic").addEventListener("click",function(){
+var r=new SR();r.lang=lang==="ne"?"ne-NP":"en-US";r.maxAlternatives=1;
+r.onresult=function(e){var s=e.results[0][0].transcript.trim(),low=s.toLowerCase(),f=-1;
+TOWNS.forEach(function(t,i){if(t[0].toLowerCase()===low||t[1]===s)f=i});
+state.coords=null;
+if(f>=0){sel.value=f;$("other").hidden=true}else{sel.value="other";$("other").hidden=false;$("other").value=s}
+$("geoMsg").textContent=""};
+r.onerror=function(){$("geoMsg").textContent=T("micerr")};
+$("geoMsg").textContent=T("listening");r.start()});
+function speak(txt){
+var m=$("voiceMsg");m.textContent="";
+if(!window.speechSynthesis){m.textContent=T("novoice");return}
+speechSynthesis.cancel();
+var u=new SpeechSynthesisUtterance(txt),want=lang==="ne"?"ne":"en",vs=speechSynthesis.getVoices();
+var v=vs.filter(function(x){return x.lang.toLowerCase().indexOf(want)===0})[0];
+if(!v&&lang==="ne"){v=vs.filter(function(x){return x.lang.toLowerCase().indexOf("hi")===0})[0];m.textContent=v?T("hivoice"):T("novoice")}
+if(v){u.voice=v;u.lang=v.lang}else u.lang=lang==="ne"?"ne-NP":"en-US";
+speechSynthesis.speak(u)}
+$("say").addEventListener("click",function(){speak(state.plan&&state.plan.length?state.plan.join(" "):T("planInit"))});
+
+/* Forecast from Open-Meteo */
+async function getForecast(place){
+var lat,lon;
+if(state.coords){lat=state.coords[0];lon=state.coords[1]}
+else if(sel.value!=="other"){var t=TOWNS[+sel.value];lat=t[2];lon=t[3]}
+else{
+var g=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(place)+"&count=1&country_code=NP&language=en");
+if(!g.ok)throw {code:"network"};
+var gj=await g.json();
+if(!gj.results||!gj.results.length)throw {code:"notfound"};
+lat=gj.results[0].latitude;lon=gj.results[0].longitude}
+var u="https://api.open-meteo.com/v1/forecast?latitude="+lat.toFixed(3)+"&longitude="+lon.toFixed(3)+"&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,et0_fao_evapotranspiration&hourly=relative_humidity_2m,soil_moisture_3_to_9cm&timezone=auto&forecast_days=7";
+var r=await fetch(u);if(!r.ok)throw {code:"network"};
+var j=await r.json();
+if(!j.daily||!j.daily.time||!j.daily.time.length)throw {code:"empty"};
+var H=j.hourly||{time:[]},sm=[];
+var days=j.daily.time.map(function(dt,i){var n=0,s=0,wet=0;
+H.time.forEach(function(h,k){if(h.slice(0,10)===dt){var rh=H.relative_humidity_2m&&H.relative_humidity_2m[k];if(rh!=null){n++;s+=rh;if(rh>=90)wet++}
+var q=H.soil_moisture_3_to_9cm&&H.soil_moisture_3_to_9cm[k];if(q!=null)sm.push(q)}});
+return {date:dt,mm:Math.max(0,+j.daily.precipitation_sum[i]||0),tmax:j.daily.temperature_2m_max[i],tmin:j.daily.temperature_2m_min[i],et0:j.daily.et0_fao_evapotranspiration[i]||0,rh:n?s/n:70,wet:wet}});
+return {days:days,soilM:sm.length?sm.reduce(function(a,b){return a+b},0)/sm.length:null}}
+
+/* Rendering */
+function drawBars(d){$("fc").hidden=false;var box=$("days");box.textContent="";var m=Math.max.apply(null,d.map(function(x){return x.mm}).concat([10]));
+d.forEach(function(x){var e=document.createElement("div");e.style.height=(x.mm/m*100)+"%";e.title=x.mm+" mm";var s=document.createElement("span");s.textContent=dayName(x.date)+" "+Math.round(x.mm);e.appendChild(s);box.appendChild(e)});
+$("fcNote").textContent=state.manual?T("manual"):T("fcnote",state.place);
+var s=$("fcSrc");s.textContent="";if(!state.manual){var a=document.createElement("a");a.href="https://open-meteo.com/";a.target="_blank";a.rel="noopener";a.textContent="Open-Meteo";s.appendChild(a)}}
+function lvl(p){return p<35?0:p<60?1:2}
+function dayRisk(c,x){var tm=(x.tmax+x.tmin)/2,lo=c.tr[0],hi=c.tr[1],off=tm<lo?lo-tm:tm>hi?tm-hi:0,Tf=Math.max(0,1-off/6);
+var Hf=Math.min(1,x.wet/24*.6+Math.max(0,Math.min(1,(x.rh-60)/35))*.4),Rf=x.mm>=1?Math.min(1,x.mm/5):0;
+return Math.round(100*(.45*Tf+.35*Hf+.2*Rf))}
+function renderAll(){
+var d=state.wx,P=["out1","out3","out4","out5"];
+if(!d){state.plan=[];state.water=null;
+$("out1").className="result";$("out1").textContent=T("pick");
+["out3","out4","out5"].forEach(function(i){$(i).className="result";$(i).textContent=T("first")});
+$("planTxt").textContent=T("planInit");renderLeaf();return}
+drawBars(d);
+var c=CROPS[cropSel.value],soil=soilSel.value,cn=T("crops")[cropSel.value],hasWx=d[0].tmax!=null;
+var rain=sum(d,function(x){return x.mm}),peak=Math.max.apply(null,d.map(function(x){return x.mm}));
+var et=hasWx?sum(d,function(x){return x.et0}):0,f=hasWx&&et>0?Math.round(Math.min(1.3,Math.max(.9,et/30))*100)/100:1;
+/* 1. Irrigation */
+var need=c.need*SOIL[soil]*f,eff=rain*.8,def=Math.round(need-eff),cls,h,w;
+if(peak>=25){cls="wait";h=T("w_heavy_h");w=T("w_heavy_w",Math.round(peak))}
+else if(def<=5){cls="wait";h=T("w_skip_h");w=T("w_skip_w",Math.round(eff))}
+else{cls="";h=T("w_irr_h");w=T("w_irr_w",cn,Math.round(need),Math.round(eff),def,soil==="sand")}
+$("out1").className="result "+cls;
+$("out1").innerHTML='<div class="big">'+h+'</div><div>'+w+'</div><div class="small">'+T("w_stats",Math.round(rain),Math.round(need),Math.round(eff),f)+'</div>';
+state.water={cls:cls,rain:rain,def:Math.max(def,5)};
+state.risk=null;state.hd=false;state.sow=null;
+if(!hasWx){["out3","out4","out5"].forEach(function(i){$(i).className="result";$(i).textContent=T("nowx")})}
+else{
+/* 2. Disease risk */
+var rs=d.map(function(x){return dayRisk(c,x)}),top=rs.slice().sort(function(a,b){return b-a}).slice(0,3);
+var avg=Math.round(top.reduce(function(a,b){return a+b},0)/3),lv=lvl(avg),dn=T("dis")[c.dis];
+var cells=d.map(function(x,i){return'<div class="r'+lvl(rs[i])+'">'+dayName(x.date)+'<br><b>'+rs[i]+'%</b></div>'}).join("");
+$("out3").className="result "+(lv==0?"":lv==1?"mid":"warn");
+$("out3").innerHTML='<div class="big">'+T("rk_h",T("lv")[lv])+' ('+avg+'%)</div><div class="rk">'+cells+'</div><div>'+T("rk_adv",lv,dn)+'</div><div class="small">'+T("rk_note")+'</div>';
+state.risk={lv:lv,dn:dn};
+/* 3. Heat and drought */
+var hot=d.filter(function(x){return x.tmax>=c.heat}),tx=Math.round(Math.max.apply(null,d.map(function(x){return x.tmax}))),run=0,best=0;
+d.forEach(function(x){run=x.mm<1?run+1:0;if(run>best)best=run});
+var etr=Math.round(et),L=[];
+if(hot.length)L.push(T("hd_heat",hot.length,tx,c.heat));
+if(best>=5||etr-rain>30)L.push(T("hd_dry",best,Math.round(rain),etr));
+state.hd=L.length>0;
+$("out4").className="result "+(L.length?"warn":"");
+$("out4").innerHTML=(L.length?L.map(function(x){return"<div>"+x+"</div>"}).join(""):'<div class="big">'+T("hd_none")+'</div>')+(state.soilM!=null?'<div class="small">'+T("hd_soil",state.soilM.toFixed(2))+'</div>':'')+'<div class="small">'+T("hd_note")+'</div>';
+/* 4. Planting date */
+var ok=d.map(function(x){var tm=(x.tmax+x.tmin)/2;return tm>=c.sow[0]&&tm<=c.sow[1]&&x.tmax<c.heat&&x.mm<20});
+var nOk=ok.filter(Boolean).length,start=-1;
+for(var i=0;i<=ok.length-3;i++){if(ok[i]&&ok[i+1]&&ok[i+2]){start=i;break}}
+var tavg=sum(d,function(x){return(x.tmax+x.tmin)/2})/d.length,sh,sw=[],sc;
+if(peak>=25){sh=T("pl_wait");sc="warn";sw.push(T("pl_heavy",Math.round(peak)))}
+else if(nOk>=5){sh=T("pl_now");sc="";sw.push(T("pl_ok",nOk));if(rain<10)sw.push(T("pl_dry"))}
+else if(start>=0){sh=T("pl_win",dayName(d[start].date));sc="mid";sw.push(T("pl_ok",nOk))}
+else{sh=T("pl_wait");sc="warn";sw.push(T("pl_cold",Math.round(tavg),c.sow[0],c.sow[1],cn))}
+state.sow=sh;
+$("out5").className="result "+sc;
+$("out5").innerHTML='<div class="big">'+sh+'</div>'+sw.map(function(x){return"<div>"+x+"</div>"}).join("")+'<div class="small">'+T("pl_note")+'</div>'}
+merge()}
+
+/* Leaf photo check (demo) */
+var DIS=[{k:"healthy",f:0},{k:"early",f:1},{k:"late",f:1}];
+function classify(img){
+var c=$("cv");c.hidden=false;var x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);
+var p=x.getImageData(0,0,c.width,c.height).data,g=0,b=0,t=0;
+for(var i=0;i<p.length;i+=16){var r=p[i],gg=p[i+1],bl=p[i+2];if(gg>r&&gg>bl&&gg>50)g++;else if(r>gg&&r>bl&&r>60&&gg>30&&bl<gg)b++;t++}
+var bf=b/t,gf=g/t,k,conf;
+if(bf<.06){k=0;conf=70+Math.min(25,gf*30)}else if(bf<.2){k=1;conf=55+bf*100}else{k=2;conf=52+bf*80}
+return {d:DIS[k],conf:Math.min(Math.round(conf),96)}}
+function renderLeaf(){
+var r=state.disease,o=$("out2");
+if(!r){o.className="result";o.textContent=T("up");return}
+o.className="result "+(r.d.f?"warn":"");
+o.innerHTML='<div class="big">'+T("d_"+r.d.k)+'</div><div>'+T("conf")+': <b>'+r.conf+'%</b></div><div class="bar"><i style="width:'+r.conf+'%"></i></div><div>'+T("t_"+r.d.k)+'</div>'}
+$("file").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;
+var img=new Image();img.onload=function(){state.disease=classify(img);renderLeaf();merge()};
+img.onerror=function(){$("out2").textContent=T("photoErr")};
+img.src=URL.createObjectURL(f)});
+
+/* Combined plan */
+function merge(){
+var box=$("planTxt");box.textContent="";state.plan=[];
+if(!state.water){box.textContent=T("planInit");return}
+var w=state.water,r=state.disease,L=[];
+L.push(w.cls==="wait"?T("p_wait"):T("p_irr",w.def));
+if(state.risk)L.push(T("p_risk",T("lv")[state.risk.lv],state.risk.dn));
+if(r&&r.d.f){L.push(T("p_leaf",T("d_"+r.d.k),r.conf,T("t_"+r.d.k)));
+if(w.rain>=20||(state.risk&&state.risk.lv==2))L.push(T("p_spray"));
+if(w.cls!=="wait")L.push(T("p_roots"))}
+else if(r)L.push(T("p_ok"));
+else L.push(T("p_noleaf"));
+if(state.hd)L.push(T("p_hd"));
+if(state.sow)L.push(T("p_plant",state.sow));
+state.plan=L;
+var ul=document.createElement("ul");ul.style.cssText="margin:6px 0;padding-left:1.2em;color:var(--ink);font-size:1rem";
+L.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li)});box.appendChild(ul)}
+
+/* Buttons */
+$("go1").addEventListener("click",async function(){
+var place=sel.value==="other"?$("other").value.trim():tn(+sel.value);
+if(!place){$("out1").className="result";$("out1").textContent=T("typefirst");return}
+var btn=$("go1");btn.disabled=true;$("out1").className="result";$("out1").textContent=T("looking",place);
+try{var r=await getForecast(place);state.place=place;state.manual=false;state.wx=r.days;state.soilM=r.soilM;$("manual").hidden=true;renderAll()}
+catch(e){$("out1").className="result warn";
+$("out1").textContent=(e&&e.code==="notfound")?T("err_nf"):T("err_net");
+$("manual").hidden=false;$("manual").open=true}
+btn.disabled=false});
+$("rain").addEventListener("input",function(){$("rv").textContent=$("rain").value});
+$("go2").addEventListener("click",function(){var t=+$("rain").value,w=[.05,.1,.25,.1,.2,.2,.1];
+state.wx=w.map(function(x,i){return {date:new Date(Date.now()+i*864e5).toISOString().slice(0,10),mm:Math.round(t*x)}});
+state.manual=true;state.soilM=null;renderAll()});
+
+setStatic();renderLeaf();renderAll();
+
+/* Falling leaves */
+(function(){
+var box=$("leaves");
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var SHAPE='<svg viewBox="0 0 24 24"><path d="M12 1C5.5 6 4 13 12 23c8-10 6.500-17 0-22z"/><path d="M12 23V9" stroke="rgba(255,255,255,.45)" stroke-width="1" fill="none"/></svg>';
+var COLORS=["#2f6b3a","#4f8a45","#7aa24f","#6b4a2f","#a8893d"];
+var count=window.innerWidth<600?7:12;
+function rnd(a,b){return a+Math.random()*(b-a)}
+for(var i=0;i<count;i++){
+var d=document.createElement("div");d.className="fall";
+d.style.setProperty("--x",rnd(0,96).toFixed(1)+"vw");
+d.style.setProperty("--size",rnd(14,28).toFixed(0)+"px");
+d.style.setProperty("--o",rnd(0.16,0.32).toFixed(2));
+d.style.setProperty("--dur",rnd(22,38).toFixed(1)+"s");
+d.style.setProperty("--delay",(-rnd(0,38)).toFixed(1)+"s");
+d.style.setProperty("--sway",rnd(3.5,6).toFixed(1)+"s");
+d.style.setProperty("--spin",rnd(25,60).toFixed(0)+"deg");
+d.style.setProperty("--drift",rnd(-12,18).toFixed(0)+"vw");
+d.style.setProperty("--c",COLORS[Math.floor(Math.random()*COLORS.length)]);
+d.innerHTML=SHAPE;box.appendChild(d)}
+})();
+</script>
+</body>
+</html>
