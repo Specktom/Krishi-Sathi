@@ -4,7 +4,7 @@
 
 Built for the Himalayan White House Pre-Hackathon: AI for Climate Change (Theme: Farming), with LetsLearn.
 
-**🔗 Live demo:** https://YOUR-USERNAME.github.io/krishisathi/
+**🔗 Live demo:** specktom.github.io/Krishi-Sathi/
 
 ## 👥 Team
 
@@ -100,3 +100,6 @@ No installation needed. An internet connection is required to load the forecast.
 
 Also planned: more regional languages.
 
+# THE CODE WAS WRITTEN USING CLAUDE AI.
+
+# THANK YOU
